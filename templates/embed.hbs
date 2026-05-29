@@ -1,0 +1,34 @@
+<div class="yt-player__embed-frame">
+  {{#if hasActiveVideo}}
+    <div class="yt-player__embed" data-yt-embed></div>
+    {{#if compactView}}
+      <div class="yt-player__embed-shield">
+        {{#if showOverrideBanner}}
+          <div class="yt-player__pip-banner" role="status">
+            <i class="fa-solid fa-circle-pause"></i>
+            <span>Paused locally</span>
+          </div>
+        {{/if}}
+        <div class="yt-player__pip-controls">
+          <button type="button" class="yt-player__pip-btn" data-action="playerTogglePause"
+            title="{{playPauseLabel}}" aria-label="{{playPauseLabel}}">
+            <i class="fa-solid {{playPauseIcon}}"></i>
+          </button>
+          <input type="range" class="yt-player__pip-volume" min="0" max="100" step="1"
+            data-yiof-volume aria-label="Volume" />
+        </div>
+      </div>
+    {{/if}}
+  {{else}}
+    <div class="yt-player__embed-empty">
+      <i class="fa-brands fa-youtube"></i>
+      <p>
+        {{#if isGM}}
+          Pick a video from your library to start.
+        {{else}}
+          No video is playing right now.
+        {{/if}}
+      </p>
+    </div>
+  {{/if}}
+</div>

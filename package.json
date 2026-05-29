@@ -1,0 +1,14 @@
+{
+  "name": "youtube-in-foundry",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.11",
+    "@foundryvtt/foundryvtt-cli": "^3.0.3",
+    "sass": "^1.77.0",
+    "vitest": "^2.0.0"
+  },
+  "dependencies": {
+    "rambda": "^11.2.0"
+  }
+}

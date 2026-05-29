@@ -1,0 +1,52 @@
+[tools]
+node = "22.14"
+bun = "latest"
+
+[tasks.build]
+description = "Build code and styles"
+depends = ["build:code", "build:styles"]
+
+[tasks."build:code"]
+description = "Bundle entry + module/ into the file Foundry loads"
+run = "bun build ./youtube-in-foundry.js --outdir ./dist --target browser --sourcemap --entry-naming youtube-in-foundry.compiled.[ext]"
+
+[tasks."build:styles"]
+description = "Compile SCSS to dist/styles.compiled.css"
+run = "bunx sass styles/index.scss dist/styles.compiled.css --no-source-map"
+
+[tasks.bump]
+description = "Rewrite module.json version + download URL. Usage: mise run bump 0.2.0"
+run = 'bun run ./scripts/bump.js "$1"'
+
+[tasks.dev]
+description = "Symlink this repo into Foundry's user data"
+run = '''
+  : ${FOUNDRY_DATA:?set FOUNDRY_DATA to your Foundry user-data path}
+  ln -sfn "$PWD" "$FOUNDRY_DATA/Data/modules/youtube-in-foundry"
+  echo "linked to $FOUNDRY_DATA/Data/modules/youtube-in-foundry"
+'''
+
+[tasks.format]
+run = "bunx biome format --write ."
+
+[tasks.lint]
+run = "bunx biome check ."
+
+[tasks.test]
+run = "bunx vitest run"
+
+[tasks."test:watch"]
+run = "bunx vitest"
+
+[tasks.watch]
+description = "Rebuild JS and CSS on every save"
+depends = ["watch:code", "watch:styles"]
+
+[tasks."watch:code"]
+description = "Rebuild JS on every save"
+run = "bun build ./youtube-in-foundry.js --outdir ./dist --target browser --sourcemap --entry-naming youtube-in-foundry.compiled.[ext] --watch"
+
+[tasks."watch:styles"]
+description = "Rebuild CSS on every save"
+run = "bunx sass styles/index.scss dist/styles.compiled.css --no-source-map --watch"
+

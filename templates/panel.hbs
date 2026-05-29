@@ -1,0 +1,110 @@
+<aside class="yt-player__panel">
+  {{#unless compactView}}
+    <div class="yt-player__toolbar">
+      <button type="button" class="yt-player__icon-btn" data-action="togglePlay"
+        title="{{playPauseLabel}}" {{#unless hasActiveVideo}}disabled{{/unless}}>
+        <i class="fa-solid {{playPauseIcon}}"></i>
+      </button>
+      <button type="button"
+        class="yt-player__icon-btn {{#if loop}}yt-player__icon-btn--active{{/if}}"
+        data-action="toggleLoop" title="Loop current video">
+        <i class="fa-solid fa-repeat"></i>
+      </button>
+      <button type="button" class="yt-player__icon-btn" data-action="skip"
+        title="Play next" {{#unless hasNext}}disabled{{/unless}}>
+        <i class="fa-solid fa-forward-step"></i>
+      </button>
+      <button type="button" class="yt-player__icon-btn" data-action="stop"
+        title="Stop (pause and rewind)" {{#unless hasActiveVideo}}disabled{{/unless}}>
+        <i class="fa-solid fa-stop"></i>
+      </button>
+      <span class="yt-player__toolbar-sep" aria-hidden="true"></span>
+      <button type="button" class="yt-player__icon-btn yt-player__icon-btn--danger"
+        data-action="resetAll" title="Reset (clear queue and unload video)"
+        {{#unless hasAnything}}disabled{{/unless}}>
+        <i class="fa-solid fa-rotate-left"></i>
+      </button>
+    </div>
+
+    <div class="yt-player__queue-header">
+      <span>Up next</span>
+      <button type="button" class="yt-player__icon-btn yt-player__icon-btn--subtle"
+        data-action="clearQueue" {{#unless hasQueue}}disabled{{/unless}}
+        title="Clear queue">
+        <i class="fa-solid fa-eraser"></i>
+      </button>
+    </div>
+    {{#if hasQueue}}
+      <ol class="yt-player__queue" data-yiof-queue>
+        {{#each queue}}
+          <li class="yt-player__queue-item" draggable="true" data-queue-index="{{index}}">
+            <i class="fa-solid fa-grip-vertical yt-player__queue-handle" aria-hidden="true"></i>
+            <span class="yt-player__queue-title">{{title}}</span>
+            <button type="button" class="yt-player__icon-btn yt-player__icon-btn--danger"
+              data-action="removeFromQueue" data-queue-index="{{index}}" title="Remove from queue">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </li>
+        {{/each}}
+      </ol>
+    {{else}}
+      <p class="yt-player__placeholder yt-player__placeholder--inline">Queue is empty.</p>
+    {{/if}}
+
+    <div class="yt-player__library-header">
+      <span>Library</span>
+      <select data-yiof-library-sort aria-label="Sort library">
+        <option value="recent" {{#if sortIsRecent}}selected{{/if}}>Recently added</option>
+        <option value="title" {{#if sortIsTitle}}selected{{/if}}>Title</option>
+      </select>
+    </div>
+    {{#if hasVideos}}
+      <ul class="yt-player__library">
+        {{#each videos}}
+          <li class="yt-player__library-item {{#if isActive}}yt-player__library-item--active{{/if}}">
+            <i class="fa-solid {{#if isActive}}fa-volume-high{{else}}fa-circle-play{{/if}}"></i>
+            <span class="yt-player__video-title">{{title}}</span>
+            {{#if playCount}}
+              <span class="yt-player__play-count" title="Times played">{{playCount}}</span>
+            {{/if}}
+            <div class="yt-player__library-actions">
+              <button type="button" class="yt-player__icon-btn"
+                data-action="queuePlayNow" data-video-id="{{id}}"
+                title="Play now (keep queue)">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <button type="button" class="yt-player__icon-btn"
+                data-action="queuePlayNext" data-video-id="{{id}}"
+                title="Play next">
+                <i class="fa-solid fa-forward-step"></i>
+              </button>
+              <button type="button" class="yt-player__icon-btn"
+                data-action="queueAppend" data-video-id="{{id}}"
+                title="Append to queue">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+              <button type="button" class="yt-player__icon-btn yt-player__icon-btn--subtle"
+                data-action="renameVideoPrompt" data-video-id="{{id}}" title="Rename">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button type="button" class="yt-player__icon-btn yt-player__icon-btn--danger"
+                data-action="removeVideo" data-video-id="{{id}}" title="Remove">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p class="yt-player__placeholder">No videos in the library yet.</p>
+    {{/if}}
+
+    <form class="yt-player__add-video" data-yiof-add-form>
+      <input type="text" name="videoUrl" placeholder="YouTube URL or video ID" />
+      <input type="text" name="videoName" placeholder="Display name" />
+      <button type="submit" class="yt-player__btn">
+        <i class="fa-solid fa-plus"></i> Add to library
+      </button>
+    </form>
+  {{/unless}}
+</aside>
