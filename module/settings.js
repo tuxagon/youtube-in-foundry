@@ -57,7 +57,7 @@ export function registerSettings() {
     scope: "client",
     config: false,
     type: Number,
-    default: 50,
+    default: 25,
     range: { min: 0, max: 100, step: 1 },
   });
 
@@ -101,7 +101,7 @@ export async function setCurrentState(state) {
 
 /** @returns {number} 0-100 */
 export function getVolume() {
-  return game.settings.get(MODULE_ID, SETTING_VOLUME) ?? 50;
+  return game.settings.get(MODULE_ID, SETTING_VOLUME) ?? 25;
 }
 
 /** @param {number} volume 0-100 */

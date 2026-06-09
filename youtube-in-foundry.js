@@ -34,7 +34,11 @@ Hooks.once("init", () => {
 Hooks.once("ready", () => {
   onModuleMessage((msg) => {
     if (shouldAutoOpenPlayer(msg)) {
+      // Boot applies the persisted state and requests a fresh snapshot;
+      // feeding this message in too would force a second render that
+      // detaches the just-mounted iframe.
       YoutubePlayerApp.open();
+      return;
     }
     YoutubePlayerApp.instance?.applyRemoteMessage(msg);
   });

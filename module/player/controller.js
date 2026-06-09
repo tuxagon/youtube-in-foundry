@@ -208,6 +208,14 @@ export function createPlayerController({ isGM, playerVars, hooks }) {
     return ytPlayer !== null;
   }
 
+  function isAttached() {
+    try {
+      return !!ytPlayer?.getIframe?.()?.isConnected;
+    } catch {
+      return false;
+    }
+  }
+
   async function destroy() {
     if (applyingGuardTimer !== null) {
       window.clearTimeout(applyingGuardTimer);
@@ -242,6 +250,7 @@ export function createPlayerController({ isGM, playerVars, hooks }) {
     getDuration,
     hasOverride,
     isMounted,
+    isAttached,
   };
 }
 

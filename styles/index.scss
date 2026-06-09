@@ -13,13 +13,17 @@ button.icon[data-tool="youtube-in-foundry-open"] .fa-brands {
 
 .yt-player__embed-frame {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 200px;
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 9;
+  max-height: 60%;
   background: #000;
   overflow: hidden;
 }
 
 .yt-player-app--compact .yt-player__embed-frame {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  max-height: none;
   min-height: 0;
 }
 

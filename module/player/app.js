@@ -53,7 +53,7 @@ export class YoutubePlayerApp extends HandlebarsApplicationMixin(ApplicationV2) 
       icon: "fa-brands fa-youtube",
       resizable: true,
     },
-    position: { width: 720, height: 640 },
+    position: { width: 720, height: 820 },
     actions: {
       togglePlay: gmOnly(togglePlay),
       toggleLoop: gmOnly(toggleLoop),
@@ -134,13 +134,15 @@ export class YoutubePlayerApp extends HandlebarsApplicationMixin(ApplicationV2) 
       this.element.classList.add("yt-player-app--compact");
     }
     const embedHost = this.element.querySelector("[data-yt-embed]");
-    if (embedHost && !this.controller) {
-      await this.#bootRuntime(embedHost);
-    } else if (!embedHost && this.controller) {
-      this.heartbeat?.stop();
-      await this.controller.destroy();
-      this.controller = null;
-      this.heartbeat = null;
+    if (embedHost) {
+      if (this.controller && !this.controller.isAttached()) {
+        await this.#teardownRuntime();
+      }
+      if (!this.controller) {
+        await this.#bootRuntime(embedHost);
+      }
+    } else if (this.controller) {
+      await this.#teardownRuntime();
     }
     wireVolumeSlider(this.element);
     wireAddForm(this.element, this);
@@ -149,11 +151,15 @@ export class YoutubePlayerApp extends HandlebarsApplicationMixin(ApplicationV2) 
   }
 
   async _onClose(_options) {
+    await this.#teardownRuntime();
+    YoutubePlayerApp.#instance = null;
+  }
+
+  async #teardownRuntime() {
     this.heartbeat?.stop();
     await this.controller?.destroy();
     this.controller = null;
     this.heartbeat = null;
-    YoutubePlayerApp.#instance = null;
   }
 
   async #bootRuntime(embedHost) {
