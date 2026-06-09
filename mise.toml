@@ -16,7 +16,7 @@ run = "bunx sass styles/index.scss dist/styles.compiled.css --no-source-map"
 
 [tasks.bump]
 description = "Rewrite module.json version + download URL. Usage: mise run bump 0.2.0"
-run = 'bun run ./scripts/bump.js "$1"'
+run = 'bun run ./scripts/bump.js'
 
 [tasks.dev]
 description = "Symlink this repo into Foundry's user data"
@@ -49,4 +49,3 @@ run = "bun build ./youtube-in-foundry.js --outdir ./dist --target browser --sour
 [tasks."watch:styles"]
 description = "Rebuild CSS on every save"
 run = "bunx sass styles/index.scss dist/styles.compiled.css --no-source-map --watch"
-
